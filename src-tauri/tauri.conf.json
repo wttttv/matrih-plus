@@ -1,0 +1,51 @@
+{
+  "productName": "Matrih+",
+  "version": "0.1.0",
+  "identifier": "local.matrih.plus",
+  "build": {
+    "beforeDevCommand": "npm run web",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run web:build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Matrih+",
+        "width": 1020,
+        "height": 740,
+        "minWidth": 620,
+        "minHeight": 460
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:*; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' asset: http://asset.localhost blob:",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/upload/material/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "resources": [
+      "resources/Matrih-Phone.apk",
+      "resources/Matrih-Phone-Agent.apk",
+      "resources/scrcpy-server-v3.1",
+      "resources/LICENSE-scrcpy",
+      "resources/LICENSE-SheetJS",
+      "resources/THIRD_PARTY_NOTICES.md"
+    ],
+    "icon": [
+      "icons/icon.icns"
+    ],
+    "macOS": {
+      "signingIdentity": "-"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Local device interface",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

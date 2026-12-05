@@ -1,0 +1,24 @@
+{
+  "name": "scrape_users",
+  "internal_name": "scrape_users",
+  "available": true,
+  "platforms": ["instagram","threads"],
+  "summary": "Export usernames from a profile’s followers or following list, or from account search, to the download directory.",
+  "fan_out": {"kind":"per_device"},
+  "fields": [
+    {"key":"mode","type":"string","enum":["followers","following","keyword"],"default":"followers","required":false},
+    {"key":"target_username","type":"string","required":false},
+    {"key":"search_keyword","type":"string","required":false},
+    {"key":"max_scrape_count","type":"integer","default":50,"required":false}
+  ],
+  "config_schema": {
+    "type":"object",
+    "properties": {
+      "mode":{"type":"string","enum":["followers","following","keyword"],"default":"followers"},
+      "target_username":{"type":"string"},
+      "search_keyword":{"type":"string"},
+      "max_scrape_count":{"type":"integer","default":50,"minimum":1,"maximum":10000}
+    },
+    "required":[]
+  }
+}

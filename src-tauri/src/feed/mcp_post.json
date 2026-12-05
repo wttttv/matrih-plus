@@ -1,0 +1,375 @@
+{
+  "available": true,
+  "config_schema": {
+    "properties": {
+      "add_product_link": {
+        "default": 0,
+        "description": "TikTok only. 1 attaches a product link, 0 does not.",
+        "type": "integer"
+      },
+      "add_sound": {
+        "default": "-1",
+        "description": "-1 = default, 0 = disable, 1 = enable, \"custom\" = search for a sound.",
+        "type": "string"
+      },
+      "add_sound_volume": {
+        "default": 100,
+        "description": "Added sound volume, 0-100.",
+        "type": "integer"
+      },
+      "ai_label": {
+        "default": false,
+        "description": "Attach the AI-generated content label.",
+        "type": "boolean"
+      },
+      "caption_format": {
+        "default": "multiline",
+        "description": "multiline inserts real newlines; singleline replaces them with spaces.",
+        "enum": [
+          "multiline",
+          "singleline"
+        ],
+        "type": "string"
+      },
+      "captions": {
+        "default": "",
+        "description": "Caption text. Supports spintax: {option1|option2}.",
+        "type": "string"
+      },
+      "content_type": {
+        "default": 0,
+        "description": "0 = video, 1 = images, 2 = a Threads text-only post.",
+        "type": "integer"
+      },
+      "custom_sound_keyword": {
+        "description": "Search keyword for the sound. Required when add_sound is \"custom\".",
+        "type": "string"
+      },
+      "enable_schedule_reels": {
+        "default": false,
+        "description": "Instagram only. Schedule the Reel instead of publishing now.",
+        "type": "boolean"
+      },
+      "image_count": {
+        "default": 1,
+        "description": "Number of images to select when content_type is 1.",
+        "type": "integer"
+      },
+      "material_list": {
+        "description": "Explicit material file paths. Bypasses material_source and material_path.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "material_path": {
+        "description": "Local folder path. Required when material_source is localFolder.",
+        "type": "string"
+      },
+      "material_source": {
+        "default": "materialLibrary",
+        "description": "Where material comes from. Ignored when material_list is given.",
+        "enum": [
+          "materialLibrary",
+          "localFolder"
+        ],
+        "type": "string"
+      },
+      "materials_tags": {
+        "description": "Comma-separated tags used to filter the material library.",
+        "type": "string"
+      },
+      "origin_sound_volume": {
+        "default": 100,
+        "description": "Original sound volume, 0-100.",
+        "type": "integer"
+      },
+      "placement": {
+        "description": "TikTok: \"\" (normal video) or \"story\". Instagram: reel, story or post — sound options do not apply to post.",
+        "type": "string"
+      },
+      "post_ratio": {
+        "default": "default",
+        "description": "Instagram only, placement=post. Aspect ratio picked on the editor's Ratio sheet: portrait (3:4), square (1:1), or default to keep what Instagram offers. Without the sheet the post keeps Instagram's crop.",
+        "enum": [
+          "default",
+          "portrait",
+          "square"
+        ],
+        "type": "string"
+      },
+      "post_way": {
+        "default": "addButton",
+        "description": "Which posting entry point to use.",
+        "type": "string"
+      },
+      "save_draft": {
+        "default": false,
+        "description": "TikTok (normal videos, not placement \"story\") and Threads only. Save as a draft instead of publishing. Refused on Instagram and for TikTok stories, which have no draft path.",
+        "type": "boolean"
+      },
+      "schedule_reels_time": {
+        "description": "Instagram only. Publish time as YYYY-MM-DD HH:MM. Required when enable_schedule_reels is set.",
+        "type": "string"
+      },
+      "sound_name": {
+        "description": "Sound name or URL. Required when post_way is useSound.",
+        "type": "string"
+      },
+      "sound_wait_time": {
+        "default": 10,
+        "description": "Seconds to wait for the sound to load.",
+        "type": "integer"
+      },
+      "sound_wait_time_max": {
+        "description": "Upper bound of the sound wait range.",
+        "type": "integer"
+      },
+      "sound_wait_time_min": {
+        "description": "Lower bound of the sound wait range.",
+        "type": "integer"
+      },
+      "story_link": {
+        "description": "Instagram only. URL attached as a sticker link when placement is story.",
+        "type": "string"
+      },
+      "trial_reel": {
+        "default": false,
+        "description": "Instagram only, placement=reel. Enable the Trial (Trial reel) switch. If the script cannot confirm that the switch is on, the task fails before sharing the Reel.",
+        "type": "boolean"
+      },
+      "upload_wait_time": {
+        "default": 10,
+        "description": "Seconds to wait for the upload to finish.",
+        "type": "integer"
+      },
+      "upload_wait_time_max": {
+        "description": "Upper bound of the upload wait range.",
+        "type": "integer"
+      },
+      "upload_wait_time_min": {
+        "description": "Lower bound of the upload wait range; with _max set, a random value is drawn per task.",
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "fan_out": {
+    "kind": "per_device"
+  },
+  "fields": [
+    {
+      "default": 0,
+      "description": "0 = video, 1 = images, 2 = a Threads text-only post.",
+      "key": "content_type",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 1,
+      "description": "Number of images to select when content_type is 1.",
+      "key": "image_count",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": "",
+      "description": "Caption text. Supports spintax: {option1|option2}.",
+      "key": "captions",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "choices": [
+        "multiline",
+        "singleline"
+      ],
+      "default": "multiline",
+      "description": "multiline inserts real newlines; singleline replaces them with spaces.",
+      "key": "caption_format",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": "addButton",
+      "description": "Which posting entry point to use.",
+      "key": "post_way",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "choices": [
+        "materialLibrary",
+        "localFolder"
+      ],
+      "default": "materialLibrary",
+      "description": "Where material comes from. Ignored when material_list is given.",
+      "key": "material_source",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Local folder path. Required when material_source is localFolder.",
+      "key": "material_path",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Explicit material file paths. Bypasses material_source and material_path.",
+      "key": "material_list",
+      "required": false,
+      "type": "string[]"
+    },
+    {
+      "description": "Comma-separated tags used to filter the material library.",
+      "key": "materials_tags",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": 10,
+      "description": "Seconds to wait for the upload to finish.",
+      "key": "upload_wait_time",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Lower bound of the upload wait range; with _max set, a random value is drawn per task.",
+      "key": "upload_wait_time_min",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Upper bound of the upload wait range.",
+      "key": "upload_wait_time_max",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 10,
+      "description": "Seconds to wait for the sound to load.",
+      "key": "sound_wait_time",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Lower bound of the sound wait range.",
+      "key": "sound_wait_time_min",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Upper bound of the sound wait range.",
+      "key": "sound_wait_time_max",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": "-1",
+      "description": "-1 = default, 0 = disable, 1 = enable, \"custom\" = search for a sound.",
+      "key": "add_sound",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Sound name or URL. Required when post_way is useSound.",
+      "key": "sound_name",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Search keyword for the sound. Required when add_sound is \"custom\".",
+      "key": "custom_sound_keyword",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": 100,
+      "description": "Original sound volume, 0-100.",
+      "key": "origin_sound_volume",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 100,
+      "description": "Added sound volume, 0-100.",
+      "key": "add_sound_volume",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": false,
+      "description": "Attach the AI-generated content label.",
+      "key": "ai_label",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "description": "TikTok (normal videos, not placement \"story\") and Threads only. Save as a draft instead of publishing. Refused on Instagram and for TikTok stories, which have no draft path.",
+      "key": "save_draft",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "TikTok: \"\" (normal video) or \"story\". Instagram: reel, story or post — sound options do not apply to post.",
+      "key": "placement",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": 0,
+      "description": "TikTok only. 1 attaches a product link, 0 does not.",
+      "key": "add_product_link",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": false,
+      "description": "Instagram only. Schedule the Reel instead of publishing now.",
+      "key": "enable_schedule_reels",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "description": "Instagram only, placement=reel. Enable the Trial (Trial reel) switch. If the script cannot confirm that the switch is on, the task fails before sharing the Reel.",
+      "key": "trial_reel",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "choices": [
+        "default",
+        "portrait",
+        "square"
+      ],
+      "default": "default",
+      "description": "Instagram only, placement=post. Aspect ratio picked on the editor's Ratio sheet: portrait (3:4), square (1:1), or default to keep what Instagram offers. Without the sheet the post keeps Instagram's crop.",
+      "key": "post_ratio",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Instagram only. Publish time as YYYY-MM-DD HH:MM. Required when enable_schedule_reels is set.",
+      "key": "schedule_reels_time",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Instagram only. URL attached as a sticker link when placement is story.",
+      "key": "story_link",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "internal_name": "post",
+  "name": "post",
+  "platforms": [
+    "tiktok",
+    "instagram",
+    "threads"
+  ],
+  "summary": "Publish a video or image post from the material library or a local folder. Threads also supports text-only posts."
+}

@@ -1,0 +1,269 @@
+{
+  "tools": [
+    {"name": "list_accounts", "description": "Read saved accounts, optionally scoped to a device serial.", "annotations": {"readOnlyHint": true, "openWorldHint": false}, "inputSchema": {"type": "object", "additionalProperties": false, "properties": {"serial": {"type": "string"}}}},
+    {"name": "list_groups", "description": "Read configured groups and their device counts.", "annotations": {"readOnlyHint": true, "openWorldHint": false}, "inputSchema": {"type": "object", "additionalProperties": false, "properties": {}}},
+    {"name": "device_screenshot", "description": "Return a PNG from the specified device.", "annotations": {"readOnlyHint": true, "openWorldHint": false}, "inputSchema": {"type": "object", "additionalProperties": false, "properties": {"serial": {"type": "string"}}, "required": ["serial"]}},
+    {"name": "create_custom_script", "description": "Request operator approval to register a script. Registration does not run it.", "annotations": {"readOnlyHint": false, "openWorldHint": false, "destructiveHint": false, "idempotentHint": false}, "inputSchema": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "source": {"type": "string"}, "description": {"type": "string"}, "file_name": {"type": "string"}, "interpreter": {"type": "string", "enum": ["python", "python3", "node", "bun", "deno"]}, "platform": {"type": "string", "enum": ["generic", "instagram", "threads"]}, "timeout_secs": {"type": "integer"}}, "required": ["name", "source"]}},
+    {
+      "annotations": {"openWorldHint": false, "readOnlyHint": true},
+      "description": "List saved custom scripts and their registered IDs.",
+      "inputSchema": {"additionalProperties": false, "properties": {}, "type": "object"},
+      "name": "list_custom_scripts"
+    },
+    {
+      "annotations": {"openWorldHint": false, "readOnlyHint": true},
+      "description": "Read how a registered script receives its device session and how to plan its launch.",
+      "inputSchema": {"additionalProperties": false, "properties": {}, "type": "object"},
+      "name": "get_custom_script_guide"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List the phones Matrih+ can see, with their group membership and whether each is currently running a task.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_devices"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Describe the automation scripts available on this build and the exact script_config fields each one takes. Call this before planning any task — do not guess field names.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "description": "Which platform to describe. Only needed on a build that drives more than one; the summary names them.",
+            "type": "string"
+          },
+          "script_name": {
+            "description": "Full field detail for one script. Omit for the summary of all of them.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_script_schema"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List tasks and their status. Status is 0 pending, 1 running, 2 completed, 3 failed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "How many to return, up to 200. Defaults to 50.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Number of matching tasks to skip for pagination. Defaults to 0.",
+            "type": "integer"
+          },
+          "script_name": {
+            "description": "Only tasks running this script.",
+            "type": "string"
+          },
+          "serial": {
+            "description": "Only tasks for this device.",
+            "type": "string"
+          },
+          "status": {
+            "description": "0 pending, 1 running, 2 completed, 3 failed.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_tasks"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read the recent activity stream: what ran on which account, and what came of it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "How many entries, up to 200. Defaults to 50.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_activity_log"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read one task's log. This is the first thing to look at when a task failed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_task_log"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Work out exactly which tasks a request would create, without creating any. Returns a plan id and the totals. This is the only way to reach create_tasks.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "close_app": {
+            "description": "Force-stop the app when the task finishes. Defaults to true.",
+            "type": "boolean"
+          },
+          "enable_multi_account": {
+            "description": "Run once for every account on each device instead of once per device. Defaults to false.",
+            "type": "boolean"
+          },
+          "platform": {
+            "description": "Which platform these tasks are for. Only needed on a build that drives more than one; get_script_schema names them.",
+            "type": "string"
+          },
+          "script_config": {
+            "description": "The script's parameters. Field names must come from get_script_schema.",
+            "type": "object"
+          },
+          "script_name": {
+            "description": "Which script to run. Use get_script_schema to see the options and their fields.",
+            "type": "string"
+          },
+          "serials": {
+            "description": "Devices to run on. Give either this or usernames.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "start_time": {
+            "description": "Optional computer-local start time: YYYY-MM-DD HH:MM for a named day, or HH:MM for today only. Must be in the future. Omit to run as soon as a device frees up.",
+            "type": "string"
+          },
+          "usernames": {
+            "description": "Accounts to run on; each is resolved to the device it lives on.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "script_name",
+          "script_config"
+        ],
+        "type": "object"
+      },
+      "name": "plan_tasks"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create the tasks a plan describes. Takes only a plan id from plan_tasks, and only after the user has confirmed it. A plan can be used once. Does not run when called: the user approves or declines it in the app first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id"
+        ],
+        "type": "object"
+      },
+      "name": "create_tasks"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Stop a task that is currently running. A pending task cannot be stopped — delete it instead. Does not run when called: the user approves or declines it in the app first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "type": "object"
+      },
+      "name": "stop_task"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Put a failed task back in the queue to run again, unchanged. Does not run when called: the user approves or declines it in the app first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "type": "object"
+      },
+      "name": "retry_task"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find out how a change that was waiting for the user's approval ended. Pass the approval_id a writing tool returned with status awaiting_approval. Waits up to about 50 seconds for an answer before reporting that it is still waiting.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "approval_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_approval"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "available": true,
+  "config_schema": {
+    "properties": {
+      "custom_script_id": {
+        "description": "Id of the registered custom script to run.",
+        "type": "integer"
+      }
+    },
+    "required": ["custom_script_id"],
+    "type": "object"
+  },
+  "fan_out": {"kind": "per_device"},
+  "fields": [
+    {
+      "description": "Id of the registered custom script to run.",
+      "key": "custom_script_id",
+      "required": true,
+      "type": "integer"
+    }
+  ],
+  "internal_name": "custom_script",
+  "name": "custom_script",
+  "platforms": ["instagram", "threads"],
+  "summary": "Run a program the user registered under Devices → Custom Scripts."
+}

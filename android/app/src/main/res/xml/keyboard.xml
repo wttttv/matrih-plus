@@ -1,0 +1,7 @@
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android" android:keyHeight="40dp" android:horizontalGap="0dp" android:verticalGap="5dp">
+    <Row>
+        <Key android:codes="-7" android:keyWidth="15%p" android:keyLabel="∞"/>
+        <Key android:codes="-10" android:keyWidth="55%p" android:keyLabel="Clear Text" android:isRepeatable="true"/>
+        <Key android:codes="-5" android:keyWidth="30%p" android:keyLabel="Switch IME"/>
+    </Row>
+</Keyboard>

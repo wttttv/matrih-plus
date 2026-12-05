@@ -1,0 +1,439 @@
+[
+  {
+    "case": "basic",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\" 1. “Hello” \",\"Hi\\nthere\",\"Hi###there\",\"Hi  there\",\" -  “Q”\",\"{Hi}|ok\",\" - X\"]}",
+    "existing": "",
+    "effective_count": 10,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "Hello",
+        "Hi###there",
+        "“Q”",
+        "Hi|ok",
+        "X"
+      ],
+      "warnings": [
+        {
+          "code": "duplicate",
+          "count": 2
+        }
+      ],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "prefixes",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\"- a\",\"• b\",\"* c\",\"01) d\",\"2. e\",\"12.f\",\"— g\",\"“str”\",\"‘one’\",\"「two」\",\"«three»\",\"“ x ”\",\"2.  “y”\"]}",
+    "existing": "",
+    "effective_count": 40,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "12.f",
+        "— g",
+        "str",
+        "‘one’",
+        "two",
+        "«three»",
+        "x",
+        "“y”"
+      ],
+      "warnings": [],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "existing",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\"A###B\",\"A B\",\"B\",\"x\",\"X\",\"One\\nTwo\",\"one two\",\"new\"]}",
+    "existing": " a###b \r\n b\n one two ",
+    "effective_count": 20,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "x",
+        "new"
+      ],
+      "warnings": [
+        {
+          "code": "duplicate",
+          "count": 6
+        }
+      ],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "errors",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[null,3,true,\"\",\" \",{},[],\"a\",\"A\",\"b\"]}",
+    "existing": "",
+    "effective_count": 10,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "a",
+        "b"
+      ],
+      "warnings": [
+        {
+          "code": "invalid",
+          "count": 2
+        },
+        {
+          "code": "duplicate",
+          "count": 1
+        }
+      ],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "limit-stops",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\"a\",\"A\",\"\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "a"
+      ],
+      "warnings": [],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "invalid-json",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "x",
+    "existing": "",
+    "effective_count": 10,
+    "expected": {
+      "edge": "0x334598",
+      "error_class": "invalid_format",
+      "message": "The model did not answer in the expected format. Try again."
+    }
+  },
+  {
+    "case": "canonical",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"Start \",[\"one\",\"two\"],\" end\\nNext\"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "Start {one|two} end\nNext"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "fixed-only",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"  Alone  \"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "Alone"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "only-spaces",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"\\t \",\"\\n\"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335398",
+      "error_class": "nothing_usable",
+      "message": "The model's answer had nothing usable. Try again or reword the description."
+    }
+  },
+  {
+    "case": "one-alt",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[[\"Only\"]]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "Only"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "two-equal",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[[\"a\",\"a\"]]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "a"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "mixed-duplicates",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[[\" A \",\"a\",\"A\",\"B\",\"b\",\"B  \"]]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "{A|B}"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "mixed-nesting",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[[\"1\",[\"A\",\"B\"],\"2\"],{\"options\":[\"a\",\"b\"]},\"!\"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "{1|2}!"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "wrong-items",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"items\":[\"foo\"]}",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x33458c",
+      "error_class": "invalid_format",
+      "message": "The model did not answer in the expected format. Try again."
+    }
+  },
+  {
+    "case": "fenced",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "```json\n{\"parts\":[[\"a\",\"b\"]]}\n```",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "{a|b}"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "prose",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "before {\"parts\":[\"a\"]} after",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "a"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "auto-space-letters",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"foo\",\"bar\",[\"x\",\"y\"],\"baz\"]}",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "foo bar {x|y} baz"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "auto-space-punctuation",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"foo\",\",\",\"bar\",\"!\",\"Next\",\".\",[\"a\",\"b\"],\"/\",\"yes\"]}",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "foo,bar!Next.{a|b}/yes"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "auto-space-before-emoji",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"A\",\"🌱\",\"B\",[\".\",\",\"],\"C\"]}",
+    "existing": "",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "A🌱B{.|,}C"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "linebreaks",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\" A \\r\\n\\r\\n B\\t C \",\"A###B\",\"A \\n B\",\"A\\rB\",\"A\\n\\nB\",\"A####B\",\"A### B\",\"a{#}##b\"]}",
+    "existing": "",
+    "effective_count": 40,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "A###### B\t C",
+        "A###B",
+        "A####B",
+        "a#b"
+      ],
+      "warnings": [
+        {
+          "code": "duplicate",
+          "count": 4
+        }
+      ],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "hash-boundaries",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\"X mid#1 # ## ### #🌱 #one, #two! end #three #four #five #six; ok\",\"A #a #a #a #a #a #a!\",\"C #a #b #c #d #e ###last\",\"D #a #b #c #d #e\\n#last! after\"]}",
+    "existing": "",
+    "effective_count": 10,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "X mid#1 #### #🌱 #one, #two! end #three #four ok",
+        "A #a #a #a #a #a",
+        "C #a #b #c #d #e###last",
+        "D #a #b #c #d #e### after"
+      ],
+      "warnings": [
+        {
+          "code": "extra_hashtags",
+          "count": 3
+        }
+      ],
+      "shape": "items"
+    }
+  },
+  {
+    "case": "strip",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"{A}| {B}\\n#foo ### \",[\"|One\",\"{Two}\",\" x| y \",\" X\\nY \"],\"\\nTail!\"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "A| B\n#foo\n {One|Two|x y}\nTail!"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "fixed-previews",
+    "field": "caption_spintax",
+    "platform": "instagram",
+    "content": "{\"parts\":[\"  - “We”  \\r\\n next ###  pair  \"]}",
+    "existing": "ignored",
+    "effective_count": 1,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "- “We”\n next\n  pair"
+      ],
+      "warnings": [],
+      "shape": "spintax"
+    }
+  },
+  {
+    "case": "hash-patterns",
+    "field": "caption_multiline",
+    "platform": "instagram",
+    "content": "{\"items\":[\"1 # # # # # #abc Z\",\"2 ###a ##b ##c ##d ##e #f Z\",\"3 foo#a bar#b baz#c x#d y#e #f Z\",\"4 #❤ #🌱 #! #$ #, #next Z\",\"5 #a,b #a.b #a-b #a_b #0 #ё next\"]}",
+    "existing": "",
+    "effective_count": 50,
+    "expected": {
+      "edge": "0x335344",
+      "items": [
+        "1 # # # # # #abc Z",
+        "2###a #b #c #d #e #f Z",
+        "3 foo#a bar#b baz#c x#d y#e #f Z",
+        "4 #❤ #🌱 #! #$ #, Z",
+        "5 #a,b #a.b #a-b #a_b #0 next"
+      ],
+      "warnings": [
+        {
+          "code": "extra_hashtags",
+          "count": 2
+        }
+      ],
+      "shape": "items"
+    }
+  }
+]

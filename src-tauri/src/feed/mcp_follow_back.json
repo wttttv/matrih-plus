@@ -1,0 +1,24 @@
+{
+  "name": "follow_back",
+  "internal_name": "follow_back",
+  "platforms": ["instagram", "threads"],
+  "summary": "Follow back followers of a saved account. Optionally send one message after each confirmed new follow.",
+  "fan_out": "One task per approved account.",
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "enable_send_message": {"type": "boolean", "default": false},
+      "message_content": {"type": "string"},
+      "insert_emoji": {"type": "boolean", "default": false},
+      "max_follow_count": {"type": "integer", "default": 20, "minimum": 1, "maximum": 10000}
+    },
+    "allOf": [{"if": {"required": ["enable_send_message"], "properties": {"enable_send_message": {"const": true}}}, "then": {"required": ["message_content"]}}],
+    "additionalProperties": false
+  },
+  "fields": [
+    {"key": "enable_send_message", "type": "boolean", "default": false},
+    {"key": "message_content", "type": "string", "description": "One complete nonempty message when sending is enabled."},
+    {"key": "insert_emoji", "type": "boolean", "default": false},
+    {"key": "max_follow_count", "type": "integer", "default": 20}
+  ]
+}

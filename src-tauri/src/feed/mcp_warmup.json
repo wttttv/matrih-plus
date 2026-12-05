@@ -1,0 +1,254 @@
+{
+  "available": true,
+  "config_schema": {
+    "properties": {
+      "browse_mode": {
+        "default": "for_you",
+        "description": "Where to browse: for_you, following, or search by topic.",
+        "enum": [
+          "for_you",
+          "following",
+          "search"
+        ],
+        "type": "string"
+      },
+      "chatgpt_settings": {
+        "description": "LLM settings when generate_by_chatgpt is on: api_key, model, prompt, max_tokens, temperature, base_url.",
+        "type": "object"
+      },
+      "collect_probable": {
+        "default": 0,
+        "description": "Chance of bookmarking, 0-100.",
+        "type": "integer"
+      },
+      "comment": {
+        "description": "Newline-separated comment templates.",
+        "type": "string"
+      },
+      "comment_mode": {
+        "default": "post_comment",
+        "description": "Comment on the post, or reply to an existing comment.",
+        "enum": [
+          "post_comment",
+          "reply_comment"
+        ],
+        "type": "string"
+      },
+      "comment_order": {
+        "default": "random",
+        "description": "How a comment is picked from the templates.",
+        "enum": [
+          "random",
+          "sequential"
+        ],
+        "type": "string"
+      },
+      "comment_probable": {
+        "default": 0,
+        "description": "Chance of commenting, 0-100.",
+        "type": "integer"
+      },
+      "follow_probable": {
+        "default": 0,
+        "description": "Chance of following the creator, 0-100. The misspelling floow_probable is also accepted.",
+        "type": "integer"
+      },
+      "generate_by_chatgpt": {
+        "default": false,
+        "description": "Generate comments with an LLM instead of using the templates.",
+        "type": "boolean"
+      },
+      "insert_emoji": {
+        "default": false,
+        "description": "Insert a random emoji into comments.",
+        "type": "boolean"
+      },
+      "like_probable": {
+        "default": 0,
+        "description": "Chance of liking, 0-100.",
+        "type": "integer"
+      },
+      "max_duration": {
+        "default": 30,
+        "description": "Maximum seconds to watch each video.",
+        "type": "integer"
+      },
+      "min_duration": {
+        "default": 15,
+        "description": "Minimum seconds to watch each video.",
+        "type": "integer"
+      },
+      "repost_probable": {
+        "default": 0,
+        "description": "Chance of reposting, 0-100. Supported on TikTok and Threads.",
+        "type": "integer"
+      },
+      "task_duration": {
+        "default": 600,
+        "description": "Total warmup duration in seconds. Ignored when the _min/_max pair is set.",
+        "type": "integer"
+      },
+      "task_duration_max": {
+        "description": "Upper bound of the duration range, in seconds.",
+        "type": "integer"
+      },
+      "task_duration_min": {
+        "description": "Lower bound of the duration range, in seconds.",
+        "type": "integer"
+      },
+      "topic": {
+        "description": "Newline-separated search keywords, picked at random. Only used when browse_mode is search.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "fan_out": {
+    "kind": "per_device"
+  },
+  "fields": [
+    {
+      "default": 600,
+      "description": "Total warmup duration in seconds. Ignored when the _min/_max pair is set.",
+      "key": "task_duration",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Lower bound of the duration range, in seconds.",
+      "key": "task_duration_min",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "description": "Upper bound of the duration range, in seconds.",
+      "key": "task_duration_max",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "choices": [
+        "for_you",
+        "following",
+        "search"
+      ],
+      "default": "for_you",
+      "description": "Where to browse: for_you, following, or search by topic.",
+      "key": "browse_mode",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated search keywords, picked at random. Only used when browse_mode is search.",
+      "key": "topic",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": 15,
+      "description": "Minimum seconds to watch each video.",
+      "key": "min_duration",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 30,
+      "description": "Maximum seconds to watch each video.",
+      "key": "max_duration",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 0,
+      "description": "Chance of liking, 0-100.",
+      "key": "like_probable",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 0,
+      "description": "Chance of following the creator, 0-100. The misspelling floow_probable is also accepted.",
+      "key": "follow_probable",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 0,
+      "description": "Chance of bookmarking, 0-100.",
+      "key": "collect_probable",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 0,
+      "description": "Chance of commenting, 0-100.",
+      "key": "comment_probable",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "default": 0,
+      "description": "Chance of reposting, 0-100. Supported on TikTok and Threads.",
+      "key": "repost_probable",
+      "required": false,
+      "type": "integer"
+    },
+    {
+      "choices": [
+        "post_comment",
+        "reply_comment"
+      ],
+      "default": "post_comment",
+      "description": "Comment on the post, or reply to an existing comment.",
+      "key": "comment_mode",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated comment templates.",
+      "key": "comment",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": false,
+      "description": "Insert a random emoji into comments.",
+      "key": "insert_emoji",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "choices": [
+        "random",
+        "sequential"
+      ],
+      "default": "random",
+      "description": "How a comment is picked from the templates.",
+      "key": "comment_order",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": false,
+      "description": "Generate comments with an LLM instead of using the templates.",
+      "key": "generate_by_chatgpt",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "LLM settings when generate_by_chatgpt is on: api_key, model, prompt, max_tokens, temperature, base_url.",
+      "key": "chatgpt_settings",
+      "required": false,
+      "type": "object"
+    }
+  ],
+  "internal_name": "account_warmup",
+  "name": "account_warmup",
+  "platforms": [
+    "tiktok",
+    "instagram",
+    "threads"
+  ],
+  "summary": "Browse the feed for a while, optionally liking, following, collecting, reposting and commenting."
+}

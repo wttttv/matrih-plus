@@ -1,0 +1,28 @@
+{
+  "name": "matrih-plus",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "sh scripts/fetch-scrcpy.sh",
+    "dev": "tauri dev",
+    "prebuild": "sh scripts/fetch-scrcpy.sh",
+    "build": "tauri build --bundles app && ditto 'src-tauri/target/release/bundle/macos/Matrih+.app' 'Matrih+.app'",
+    "web": "vite",
+    "web:build": "vite build",
+    "test:ui": "node tests/phone-ui.cjs && node tests/accounts-ui.cjs && node tests/account-workbook.mjs && node tests/warmup-ui.cjs",
+    "postinstall": "patch-package --error-on-fail"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "patch-package": "8.0.1",
+    "vue": "^3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^6",
+    "playwright-core": "^1.65.1",
+    "vite": "^7"
+  }
+}

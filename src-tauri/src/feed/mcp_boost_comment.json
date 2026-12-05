@@ -1,0 +1,150 @@
+{
+  "available": true,
+  "config_schema": {
+    "type": "object",
+    "required": [
+      "target_comment_urls"
+    ],
+    "properties": {
+      "target_comment_urls": {
+        "type": "string",
+        "description": "Newline-separated Instagram or Threads URLs. A post URL selects its top comment. An explicit comment link requires a matching comment ID."
+      },
+      "enable_like_comment": {
+        "type": "boolean",
+        "description": "Like the selected comment.",
+        "default": false
+      },
+      "enable_reply_comment": {
+        "type": "boolean",
+        "description": "Reply to the selected comment.",
+        "default": false
+      },
+      "reply_contents": {
+        "type": "string",
+        "description": "Newline-separated variants. Required when enable_reply_comment is true."
+      },
+      "reply_order": {
+        "type": "string",
+        "description": "How to select reply variants.",
+        "default": "random",
+        "enum": [
+          "random",
+          "sequential"
+        ]
+      },
+      "insert_emoji": {
+        "type": "boolean",
+        "description": "Insert an emoji into the selected reply.",
+        "default": false
+      },
+      "username": {
+        "type": "string",
+        "description": "Account to use on a specified device. Defaults to the current account."
+      }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "enable_like_comment"
+        ],
+        "properties": {
+          "enable_like_comment": {
+            "const": true
+          }
+        }
+      },
+      {
+        "required": [
+          "enable_reply_comment"
+        ],
+        "properties": {
+          "enable_reply_comment": {
+            "const": true
+          }
+        }
+      }
+    ],
+    "allOf": [
+      {
+        "if": {
+          "required": [
+            "enable_reply_comment"
+          ],
+          "properties": {
+            "enable_reply_comment": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "reply_contents"
+          ]
+        }
+      }
+    ]
+  },
+  "fan_out": {
+    "kind": "per_device"
+  },
+  "fields": [
+    {
+      "key": "target_comment_urls",
+      "type": "string",
+      "description": "Newline-separated Instagram or Threads URLs. A post URL selects its top comment. An explicit comment link requires a matching comment ID.",
+      "required": true
+    },
+    {
+      "key": "enable_like_comment",
+      "type": "boolean",
+      "description": "Like the selected comment.",
+      "default": false,
+      "required": false
+    },
+    {
+      "key": "enable_reply_comment",
+      "type": "boolean",
+      "description": "Reply to the selected comment.",
+      "default": false,
+      "required": false
+    },
+    {
+      "key": "reply_contents",
+      "type": "string",
+      "description": "Newline-separated variants. Required when enable_reply_comment is true.",
+      "required": false
+    },
+    {
+      "key": "reply_order",
+      "type": "string",
+      "description": "How to select reply variants.",
+      "default": "random",
+      "enum": [
+        "random",
+        "sequential"
+      ],
+      "required": false
+    },
+    {
+      "key": "insert_emoji",
+      "type": "boolean",
+      "description": "Insert an emoji into the selected reply.",
+      "default": false,
+      "required": false
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "description": "Account to use on a specified device. Defaults to the current account.",
+      "required": false
+    }
+  ],
+  "internal_name": "boost_comment",
+  "name": "boost_comment",
+  "platforms": [
+    "instagram",
+    "threads"
+  ],
+  "summary": "Like and/or reply to selected Instagram and Threads comments. All URLs run in one task per device or account."
+}

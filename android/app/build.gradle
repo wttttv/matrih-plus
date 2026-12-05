@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+
+def publicIpEndpoint = providers.gradleProperty('matrihPublicIpEndpoint').orElse('').get()
+android {
+    namespace 'local.matrih.plus'
+    compileSdk 34
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'local.matrih.plus'
+        testInstrumentationRunner 'local.matrih.plus.test.PhoneRunner'
+        minSdk 21
+        targetSdk 34
+        buildConfigField 'String', 'PUBLIC_IP_ENDPOINT', groovy.json.JsonOutput.toJson(publicIpEndpoint)
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+    implementation 'androidx.core:core:1.13.1'
+}

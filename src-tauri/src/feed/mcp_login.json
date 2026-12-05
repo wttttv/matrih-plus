@@ -1,0 +1,19 @@
+{
+  "name": "login",
+  "platforms": ["instagram", "threads"],
+  "summary": "Sign in to a saved account on its bound Android device, package and profile. Matrih+ reads the saved credential locally. Complete security prompts in the app.",
+  "fan_out": "One task per saved account.",
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "username": {
+        "type": "string",
+        "description": "Saved username. Required when usernames and multi-account assignment are both absent."
+      }
+    },
+    "additionalProperties": false
+  },
+  "fields": [
+    {"key": "username", "type": "string", "required": true, "description": "A saved username, unless supplied by usernames or multi-account assignment."}
+  ]
+}

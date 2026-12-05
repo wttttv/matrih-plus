@@ -1,0 +1,23 @@
+{
+  "available": true,
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "target_users": {"type":"array","items":{"type":"string"},"description":"Threads recipient handles."},
+      "target_user": {"type":"string","description":"Recipient handles, separated by commas or newlines. Fallback for an empty or omitted target_users."},
+      "message_content": {"type":"string","description":"Text of the direct message."}
+    },
+    "required": ["message_content"],
+    "anyOf": [{"required":["target_users"]},{"required":["target_user"]}]
+  },
+  "fan_out": {"kind":"per_target"},
+  "fields": [
+    {"key":"target_users","type":"array","description":"Threads recipient handles.","required":false},
+    {"key":"target_user","type":"string","description":"Recipient handles separated by commas or newlines.","required":false},
+    {"key":"message_content","type":"string","description":"Text of the direct message.","required":true}
+  ],
+  "internal_name": "message",
+  "name": "message",
+  "platforms": ["threads"],
+  "summary": "Send a direct message to each specified Threads recipient. One task per target."
+}

@@ -1,0 +1,19 @@
+{
+  "available": true,
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "target_users": {"type":"array","items":{"type":"string"},"description":"Target handles. A nonempty array takes precedence."},
+      "target_user": {"type":"string","description":"Target handles separated by commas or newlines."},
+      "access_method": {"type":"string","enum":["direct","search"],"default":"direct"}
+    },
+    "anyOf": [{"required":["target_users"]},{"required":["target_user"]}]
+  },
+  "fan_out": {"kind":"per_target"},
+  "fields": [
+    {"key":"target_users","type":"array","description":"Target handles.","required":false},
+    {"key":"target_user","type":"string","description":"Target handles separated by commas or newlines.","required":false},
+    {"key":"access_method","type":"enum","values":["direct","search"],"default":"direct","required":false}
+  ],
+  "platforms": ["instagram","threads"]
+}

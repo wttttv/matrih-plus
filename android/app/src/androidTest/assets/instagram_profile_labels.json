@@ -1,0 +1,146 @@
+{
+  "worker_sha256": "c1c6c0e43ec650a9e90276cb3db4d5342cc4197e9e387123b08c07a694e51c76",
+  "scope": "Literal lookup keys from Instagram profile and account privacy worker. en uses the unprefixed lookup text. Other language values are copied verbatim from the extracted worker dictionaries, including empty entries and U+00A0. Pipe alternatives remain in their original order.",
+  "labels": {
+    "Edit profile": {
+      "en": "Edit profile",
+      "ru": "Редактировать профиль",
+      "uk": "Редагувати профіль",
+      "id": "Edit profil",
+      "zh": "编辑主页"
+    },
+    "Not now": {
+      "en": "Not now",
+      "ru": "Не сейчас",
+      "uk": "Не зараз",
+      "id": "Nanti saja",
+      "zh": "暂不"
+    },
+    "Done": {
+      "en": "Done",
+      "ru": "Готово",
+      "uk": "Готово",
+      "id": "Selesai",
+      "zh": "完成"
+    },
+    "Name": {
+      "en": "Name",
+      "ru": "Имя",
+      "uk": "Ім'я",
+      "id": "Nama",
+      "zh": "姓名"
+    },
+    "Username": {
+      "en": "Username",
+      "ru": "Имя пользователя",
+      "uk": "Ім'я користувача",
+      "id": "Nama pengguna",
+      "zh": "账号"
+    },
+    "Bio": {
+      "en": "Bio",
+      "ru": "Биография",
+      "uk": "Біографія",
+      "id": "Bio",
+      "zh": "个性签名"
+    },
+    "Change profile picture|Edit picture or avatar": {
+      "en": "Change profile picture|Edit picture or avatar",
+      "ru": "Изменить фото профиля|Изменить фото или аватар|Изменить фото или аватар",
+      "uk": "Змінити фото профілю|Редагувати фото або аватар|Змінити світлину чи аватар",
+      "id": "Ubah foto profil|Edit foto atau avatar",
+      "zh": "更换头像|编辑照片或头像|编辑头像或虚拟形象"
+    },
+    "Choose from library": {
+      "en": "Choose from library",
+      "ru": "Выбрать из галереи",
+      "uk": "Вибрати з галереї",
+      "id": "Pilih dari galeri",
+      "zh": "从相册中选择"
+    },
+    "Change name": {
+      "en": "Change name",
+      "ru": "Изменить имя",
+      "uk": "Змінити ім'я",
+      "id": "Ubah nama",
+      "zh": "更改姓名"
+    },
+    "Links|Add link": {
+      "en": "Links|Add link",
+      "ru": "Ссылки|Добавить ссылку",
+      "uk": "Посилання|Додати посилання",
+      "id": "Tautan|Tambahkan tautan",
+      "zh": "链接|添加链接"
+    },
+    "Add link|Add external link": {
+      "en": "Add link|Add external link",
+      "ru": "Добавить ссылку|Добавить внешнюю ссылку",
+      "uk": "Додати посилання|Додати зовнішнє посилання",
+      "id": "Tambahkan tautan|Tambahkan tautan eksternal",
+      "zh": "添加链接|添加外部链接"
+    },
+    "URL": {
+      "en": "URL",
+      "ru": "",
+      "uk": "",
+      "id": "",
+      "zh": ""
+    },
+    "Links": {
+      "en": "Links",
+      "ru": "Ссылки",
+      "uk": "Посилання",
+      "id": "Tautan",
+      "zh": "链接"
+    },
+    "Yes": {
+      "en": "Yes",
+      "ru": "Да",
+      "uk": "Так",
+      "id": "Ya",
+      "zh": "是"
+    },
+    "Options": {
+      "en": "Options",
+      "ru": "Параметры",
+      "uk": "Параметри",
+      "id": "Opsi",
+      "zh": "选项"
+    },
+    "ig:Settings and activity|Settings and privacy|Settings": {
+      "en": "Settings and activity|Settings and privacy|Settings",
+      "ru": "Настройки и действия|Настройки и активность|Настройки и конфиденциальность|Настройки",
+      "uk": "Налаштування та активність|Налаштування і конфіденційність|Налаштування",
+      "id": "Pengaturan dan aktivitas|Pengaturan dan privasi|Pengaturan",
+      "zh": "设置和动态|设置和隐私|设置"
+    },
+    "Account privacy": {
+      "en": "Account privacy",
+      "ru": "Конфиденциальность аккаунта",
+      "uk": "Конфіденційність облікового запису",
+      "id": "Privasi akun",
+      "zh": "账户隐私"
+    },
+    "Private account": {
+      "en": "Private account",
+      "ru": "Закрытый аккаунт",
+      "uk": "Закритий обліковий запис",
+      "id": "Akun privat",
+      "zh": "私密账户"
+    },
+    "Switch to private": {
+      "en": "Switch to private",
+      "ru": "Сделать закрытым",
+      "uk": "Зробити закритим",
+      "id": "Beralih ke privat",
+      "zh": "切换为私密账户"
+    },
+    "Switch to public": {
+      "en": "Switch to public",
+      "ru": "Сделать общедоступным",
+      "uk": "Зробити загальнодоступним",
+      "id": "Beralih ke publik",
+      "zh": "切换为公开账户"
+    }
+  }
+}

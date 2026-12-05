@@ -1,0 +1,164 @@
+{
+  "available": true,
+  "config_schema": {
+    "properties": {
+      "account_privacy": {
+        "default": "unchanged",
+        "description": "TikTok and Instagram only. Make the account private or public; unchanged leaves it. Professional and business accounts cannot be made private.",
+        "enum": [
+          "unchanged",
+          "private",
+          "public"
+        ],
+        "type": "string"
+      },
+      "avatars_path": {
+        "description": "Folder of avatar images. Empty skips the avatar.",
+        "type": "string"
+      },
+      "bio": {
+        "description": "Bio text. Wins over bios.",
+        "type": "string"
+      },
+      "bios": {
+        "description": "Newline-separated bios; one is picked per profile_order.",
+        "type": "string"
+      },
+      "link_url": {
+        "description": "Link URL. Wins over link_urls.",
+        "type": "string"
+      },
+      "link_urls": {
+        "description": "Newline-separated link URLs; one is picked per profile_order.",
+        "type": "string"
+      },
+      "nickname": {
+        "description": "Nickname. Wins over nicknames.",
+        "type": "string"
+      },
+      "nicknames": {
+        "description": "Newline-separated nicknames; one is picked per profile_order.",
+        "type": "string"
+      },
+      "profile_order": {
+        "default": "random",
+        "description": "How a value is chosen from the multi-value fields.",
+        "enum": [
+          "random",
+          "sequential"
+        ],
+        "type": "string"
+      },
+      "username": {
+        "description": "Account whose profile to update, in device-based mode.",
+        "type": "string"
+      },
+      "username_to": {
+        "description": "New username. Wins over usernames.",
+        "type": "string"
+      },
+      "usernames": {
+        "description": "Newline-separated new usernames; one is picked per profile_order.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "fan_out": {
+    "kind": "per_device"
+  },
+  "fields": [
+    {
+      "description": "Account whose profile to update, in device-based mode.",
+      "key": "username",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Folder of avatar images. Empty skips the avatar.",
+      "key": "avatars_path",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Nickname. Wins over nicknames.",
+      "key": "nickname",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated nicknames; one is picked per profile_order.",
+      "key": "nicknames",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "New username. Wins over usernames.",
+      "key": "username_to",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated new usernames; one is picked per profile_order.",
+      "key": "usernames",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Bio text. Wins over bios.",
+      "key": "bio",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated bios; one is picked per profile_order.",
+      "key": "bios",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Link URL. Wins over link_urls.",
+      "key": "link_url",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Newline-separated link URLs; one is picked per profile_order.",
+      "key": "link_urls",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "choices": [
+        "random",
+        "sequential"
+      ],
+      "default": "random",
+      "description": "How a value is chosen from the multi-value fields.",
+      "key": "profile_order",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "choices": [
+        "unchanged",
+        "private",
+        "public"
+      ],
+      "default": "unchanged",
+      "description": "TikTok and Instagram only. Make the account private or public; unchanged leaves it. Professional and business accounts cannot be made private.",
+      "key": "account_privacy",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "internal_name": "profile",
+  "name": "profile",
+  "platforms": [
+    "tiktok",
+    "instagram",
+    "threads"
+  ],
+  "summary": "Update avatar, nickname, username, bio and link on the active account, and on TikTok and Instagram its privacy."
+}

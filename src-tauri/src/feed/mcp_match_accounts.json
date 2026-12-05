@@ -1,0 +1,10 @@
+{
+  "name": "match_account",
+  "internal_name": "match_accounts",
+  "available": true,
+  "platforms": ["instagram", "threads"],
+  "summary": "Read signed-in profiles and prepare account bindings. A local operator reviews and confirms changes in Tasks.",
+  "fan_out": {"kind": "per_device"},
+  "fields": [],
+  "config_schema": {"type":"object","properties":{},"required":[]}
+}
