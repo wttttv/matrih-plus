@@ -19,7 +19,7 @@ android/package.sh
 npm run build
 ```
 
-The [Android build script](android/package.sh) builds the two Matrih+ APKs from source. The desktop build creates `Matrih+.app` in the repository root. Enable USB debugging and approve the Mac on your phone before connecting it.
+The [Android build script](android/package.sh) builds the two Matrih+ APKs from source. The desktop build creates `Matrih+.app` in the repository root. Open `Matrih+.app`, then go to **Devices** and click **Open screen** next to your device.
 
 On the first build, npm downloads the [official scrcpy v3.1 server](https://github.com/Genymobile/scrcpy/releases/tag/v3.1) from Genymobile and verifies its SHA-256 before bundling it. Later builds reuse the verified file.
 
